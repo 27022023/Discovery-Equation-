@@ -1,532 +1,2037 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Discovery Lab</title>
-
-https://cdn.jsdelivr.net/npm/chart.jsscript>
+<title>Discovery Lab | Galaxy Edition</title>
 
 <style>
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
+* {
+    box-sizing: border-box;
 }
 
-body{
-font-family:Arial,sans-serif;
-background:#0f172a;
-color:white;
-padding:30px;
+html {
+    scroll-behavior: smooth;
 }
 
-.container{
-max-width:1100px;
-margin:auto;
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 10%,
+            #51217a,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 90% 60%,
+            #252b73,
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #210b38,
+            #151438,
+            #071a35
+        );
+
+    min-height: 100vh;
 }
 
-h1{
-text-align:center;
-font-size:3rem;
-color:#38bdf8;
-margin-bottom:10px;
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 25px;
 }
 
-.subtitle{
-text-align:center;
-opacity:.8;
-margin-bottom:30px;
+header {
+    text-align: center;
+    padding: 45px 10px;
 }
 
-.formula{
-text-align:center;
-font-size:1.5rem;
-margin-bottom:40px;
-color:#22c55e;
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: 10px;
+    color: #d4b5ff;
 }
 
-.dashboard{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:15px;
-margin-bottom:35px;
+.subtitle {
+    color: #c7b9e0;
+    font-size: 1.1rem;
 }
 
-.card{
-background:#1e293b;
-padding:20px;
-border-radius:12px;
-box-shadow:0 0 10px rgba(0,0,0,.2);
+.badge {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: #ffffff15;
+    border: 1px solid #a782d0;
+    color: #d8c3ff;
+    font-size: 12px;
+    letter-spacing: 2px;
 }
 
-.card h3{
-margin-bottom:10px;
-color:#60a5fa;
+.formula {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: #88f5dc;
+    margin: 35px 0;
 }
 
-.big{
-font-size:2rem;
-font-weight:bold;
+.dashboard {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
 }
 
-.section{
-background:#1e293b;
-padding:25px;
-border-radius:12px;
-margin-bottom:25px;
+.card,
+.section {
+    background: rgba(28, 25, 65, 0.85);
+    border: 1px solid rgba(180, 145, 225, 0.25);
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
 }
 
-.slider-group{
-margin:25px 0;
+.card {
+    padding: 25px;
 }
 
-label{
-display:block;
-margin-bottom:8px;
+.card h3 {
+    color: #c7a8ff;
+    font-size: 15px;
 }
 
-input[type=range]{
-width:100%;
+.big {
+    font-size: 29px;
+    font-weight: bold;
+    color: #8af3dd;
 }
 
-.result{
-text-align:center;
-font-size:2.5rem;
-font-weight:bold;
-color:#22c55e;
-margin-top:20px;
+.section {
+    padding: 28px;
+    margin-bottom: 25px;
 }
 
-button{
-background:#38bdf8;
-color:white;
-border:none;
-padding:12px 20px;
-border-radius:8px;
-cursor:pointer;
-margin:10px 5px;
+h2 {
+    color: #d8bdff;
+    margin-top: 0;
 }
 
-button:hover{
-opacity:.9;
+.description {
+    color: #c7c0dc;
+    line-height: 1.7;
 }
 
-textarea{
-width:100%;
-height:120px;
-margin-top:10px;
-padding:10px;
-border-radius:8px;
-border:none;
+.slider-group {
+    margin: 25px 0;
 }
 
-canvas{
-background:white;
-border-radius:12px;
-padding:10px;
+label {
+    display: block;
+    margin-bottom: 12px;
 }
 
-.challenge{
-margin-top:15px;
-font-size:1.1rem;
-color:#facc15;
-font-weight:bold;
+input[type="range"] {
+    width: 100%;
+    accent-color: #b48cff;
+    cursor: pointer;
 }
 
-footer{
-text-align:center;
-margin-top:40px;
-opacity:.6;
+.value {
+    color: #87f1db;
+    font-weight: bold;
+}
+
+.result {
+    background: #151b42;
+    border: 1px solid #65598d;
+    border-radius: 14px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.result span {
+    font-size: 35px;
+    color: #87f1db;
+    font-weight: bold;
+}
+
+button {
+    background: linear-gradient(
+        135deg,
+        #b998ff,
+        #86ead9
+    );
+
+    color: #161329;
+    font-weight: bold;
+    border: none;
+    padding: 13px 19px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 7px 5px 7px 0;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #ffe198;
+    outline-offset: 3px;
+}
+
+.secondary {
+    background: #38305e;
+    color: white;
+    border: 1px solid #76659a;
+}
+
+.danger {
+    background: #603046;
+    color: #ffd8e3;
+}
+
+textarea,
+select {
+    width: 100%;
+    padding: 14px;
+    color: white;
+    background: #111936;
+    border: 1px solid #76649c;
+    border-radius: 10px;
+    margin: 10px 0 20px;
+    font: inherit;
+}
+
+textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.graph-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.graph {
+    width: 100%;
+    height: auto;
+    background: #101735;
+    border-radius: 12px;
+}
+
+.graph text {
+    fill: #c5c1df;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+}
+
+.entry {
+    padding: 15px 0;
+    border-bottom: 1px solid #ffffff25;
+    overflow-wrap: anywhere;
+}
+
+.entry strong {
+    color: #85f3dd;
+}
+
+#challengeText {
+    color: #f1d18b;
+    margin-top: 15px;
+}
+
+#status {
+    color: #91f1dc;
+    min-height: 20px;
+}
+
+/* GALAXY ROBOT */
+
+.robot-button {
+    position: fixed;
+    right: 22px;
+    top: 22px;
+    z-index: 100;
+
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+
+    background: linear-gradient(
+        135deg,
+        #8451c9,
+        #3448a4
+    );
+
+    color: white;
+    font-size: 28px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    border: 1px solid #c9b0ff;
+}
+
+/* GALAXY CHAT */
+
+.chat-window {
+    position: fixed;
+    top: 90px;
+    right: 22px;
+    z-index: 101;
+
+    width: min(390px, calc(100vw - 28px));
+    height: min(550px, calc(100dvh - 110px));
+
+    background: #191637;
+    border: 1px solid #9983cf;
+    border-radius: 18px;
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-window[hidden] {
+    display: none;
+}
+
+.chat-header {
+    padding: 17px;
+    background: #38235f;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chat-header strong {
+    color: #e4caff;
+}
+
+.chat-header button {
+    background: transparent;
+    color: white;
+    font-size: 22px;
+    padding: 0;
+    margin: 0;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    padding: 12px;
+    border-radius: 12px;
+    max-width: 90%;
+    line-height: 1.5;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.galaxy-message {
+    background: #33305e;
+    align-self: flex-start;
+}
+
+.user-message {
+    background: #32516c;
+    align-self: flex-end;
+}
+
+.chat-input {
+    display: flex;
+    padding: 12px;
+    gap: 8px;
+    border-top: 1px solid #57467c;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #766598;
+    border-radius: 8px;
+    background: #111832;
+    color: white;
+    padding: 11px;
+}
+
+.chat-input button {
+    margin: 0;
+}
+
+.quick-questions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    padding: 10px;
+}
+
+.quick-questions button {
+    background: #403262;
+    color: white;
+    font-size: 12px;
+    padding: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #a9a0c6;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+
+    .container {
+        padding: 15px;
+    }
+
+    .section {
+        padding: 20px;
+    }
+
+    header {
+        padding-top: 75px;
+    }
+
+    .robot-button {
+        right: 14px;
+        top: 14px;
+    }
+
+    .chat-window {
+        right: 14px;
+        top: 80px;
+    }
 }
 
 </style>
 </head>
+
 <body>
+
+<!-- GALAXY ROBOT -->
+
+<button
+    class="robot-button"
+    id="robotButton"
+    aria-label="Open Galaxy"
+    title="Chat with Galaxy"
+>
+🤖
+</button>
+
+<!-- GALAXY CHAT -->
+
+<div class="chat-window" id="chatWindow" hidden>
+
+    <div class="chat-header">
+        <strong>✦ GALAXY</strong>
+
+        <button
+            id="closeChat"
+            aria-label="Close Galaxy"
+        >
+        ×
+        </button>
+    </div>
+
+    <div
+        class="chat-messages"
+        id="chatMessages"
+        role="log"
+        aria-live="polite"
+    ></div>
+
+    <div class="quick-questions">
+
+        <button onclick="askGalaxy('Explain the equation')">
+            Explain
+        </button>
+
+        <button onclick="askGalaxy('Calculate Q=8 P=9 K=7 A=2')">
+            Example
+        </button>
+
+        <button onclick="askGalaxy('What are the limitations?')">
+            Limitations
+        </button>
+
+    </div>
+
+    <form class="chat-input" id="chatForm">
+
+        <input
+            type="text"
+            id="chatInput"
+            maxlength="400"
+            placeholder="Ask Galaxy anything about the equation..."
+            aria-label="Message Galaxy"
+            required
+        >
+
+        <button type="submit">Send</button>
+
+    </form>
+
+</div>
+
 
 <div class="container">
 
-<h1>🔬 Discovery Lab</h1>
+<header>
 
-<p class="subtitle">
-Experimental Research Platform
-</p>
+    <div class="badge">
+        EXPERIMENTAL RESEARCH PLATFORM
+    </div>
 
-<div class="formula">
-D = (Q × P × K) / A
-</div>
+    <h1>🔬 Discovery Lab</h1>
+
+    <p class="subtitle">
+        Exploring the Mathematics of Human Discovery
+    </p>
+
+    <div class="formula">
+        D(t) = Q(t) × P(t) × K(t) / A(t)
+    </div>
+
+    <p class="description">
+        Can curiosity, persistence, knowledge and assumptions
+        help us understand discovery?
+    </p>
+
+</header>
+
+
+<!-- DASHBOARD -->
 
 <div class="dashboard">
 
-<div class="card">
-<h3>📈 Current Score</h3>
-<div class="big" id="result">0</div>
+    <div class="card">
+        <h3>📈 Current Score</h3>
+        <div class="big" id="currentScore">25.00</div>
+    </div>
+
+    <div class="card">
+        <h3>🏆 Personal Best</h3>
+        <div class="big" id="bestScore">—</div>
+    </div>
+
+    <div class="card">
+        <h3>🔥 Discovery Streak</h3>
+        <div class="big" id="streak">0 days</div>
+    </div>
+
+    <div class="card">
+        <h3>📅 Days Recorded</h3>
+        <div class="big" id="daysRecorded">0</div>
+    </div>
+
 </div>
 
-<div class="card">
-<h3>🏆 Personal Best</h3>
-<div class="big" id="bestScore">0</div>
-</div>
 
-<div class="card">
-<h3>🔥 Discovery Streak</h3>
-<div class="big" id="streak">0</div>
-</div>
+<!-- EQUATION CALCULATOR -->
 
-<div class="card">
-<h3>🎓 Rank</h3>
-<div class="big" id="rank">Explorer</div>
-</div>
+<section class="section">
 
-</div>
+<h2>01 / Discovery Equation Explorer</h2>
 
-<div class="section">
-
-<h2>Discovery Equation Inputs</h2>
+<p class="description">
+Adjust the variables to explore the mathematical model.
+All inputs use an experimental 1–10 scale.
+</p>
 
 <div class="slider-group">
-<label>
-Questions (Q):
-<span id="qValue">50</span>
-</label>
-<input type="range" min="1" max="100" value="50" id="q">
+
+    <label for="q">
+        Questions / Curiosity (Q):
+        <span class="value" id="qValue">5</span>
+    </label>
+
+    <input
+        type="range"
+        id="q"
+        min="1"
+        max="10"
+        value="5"
+    >
+
 </div>
 
 <div class="slider-group">
-<label>
-Persistence (P):
-<span id="pValue">50</span>
-</label>
-<input type="range" min="1" max="100" value="50" id="p">
+
+    <label for="p">
+        Persistence (P):
+        <span class="value" id="pValue">5</span>
+    </label>
+
+    <input
+        type="range"
+        id="p"
+        min="1"
+        max="10"
+        value="5"
+    >
+
 </div>
 
 <div class="slider-group">
-<label>
-Knowledge (K):
-<span id="kValue">50</span>
-</label>
-<input type="range" min="1" max="100" value="50" id="k">
+
+    <label for="k">
+        Knowledge (K):
+        <span class="value" id="kValue">5</span>
+    </label>
+
+    <input
+        type="range"
+        id="k"
+        min="1"
+        max="10"
+        value="5"
+    >
+
 </div>
 
 <div class="slider-group">
-<label>
-Assumptions (A):
-<span id="aValue">50</span>
-</label>
-<input type="range" min="1" max="100" value="50" id="a">
+
+    <label for="a">
+        Unquestioned Assumptions (A):
+        <span class="value" id="aValue">5</span>
+    </label>
+
+    <input
+        type="range"
+        id="a"
+        min="1"
+        max="10"
+        value="5"
+    >
+
 </div>
 
-<div class="result" id="scoreDisplay">
-2500
-</div>
+<div class="result">
+
+    <p>DISCOVERY POTENTIAL INDEX</p>
+
+    <span id="calculatorResult">25.00</span>
+
+    <p class="description" id="calculation">
+        (5 × 5 × 5) / 5 = 25.00
+    </p>
 
 </div>
-
-<div class="section">
-
-<h2>📅 Daily Tracking</h2>
 
 <button onclick="saveToday()">
-Save Today's Score
+    Save Today's Score
 </button>
 
-<button onclick="downloadData()">
-Export Research Data
+<button class="secondary" onclick="resetSliders()">
+    Reset Sliders
 </button>
 
-</div>
+<p id="status" role="status"></p>
 
-<div class="section">
+</section>
 
-<h2>📊 Discovery Graph</h2>
 
-<canvas id="historyChart"></canvas>
+<!-- JOURNAL -->
 
-</div>
+<section class="section">
 
-<div class="section">
+<h2>02 / Discovery Research Journal</h2>
 
-<h2>🧠 Assumption Challenge Engine</h2>
+<p class="description">
+Document the questions you explored and the outcomes
+you observed.
+</p>
 
-<button onclick="challengeAssumption()">
-Challenge My Thinking
-</button>
+<label for="outcome">
+    Did you gain a meaningful insight?
+</label>
 
-<div id="challenge" class="challenge">
-Click Above
-</div>
+<select id="outcome">
 
-</div>
+    <option value="unassessed">
+        Not assessed
+    </option>
 
-<div class="section">
+    <option value="yes">
+        Yes
+    </option>
 
-<h2>📓 Discovery Journal</h2>
+    <option value="no">
+        No
+    </option>
+
+</select>
+
+<label for="journal">
+    Research Notes
+</label>
 
 <textarea
-id="journal"
-placeholder="What did you discover today?">
-</textarea>
+    id="journal"
+    maxlength="2000"
+    placeholder="What did you investigate? What did you learn? What evidence did you find?"
+></textarea>
 
-<button onclick="saveJournal()">
-Save Journal
+<h3>🧠 Challenge Your Assumptions</h3>
+
+<button class="secondary" onclick="challengeAssumption()">
+    Challenge My Thinking
 </button>
+
+<p id="challengeText">
+    What evidence would change your mind?
+</p>
+
+<h3>📓 Recent Research Entries</h3>
+
+<div id="recentEntries"></div>
+
+</section>
+
+
+<!-- GRAPHS -->
+
+<section class="section">
+
+<h2>03 / Scientific Visualization</h2>
+
+<p class="description">
+Explore your recorded scores and investigate
+how assumptions influence the equation.
+</p>
+
+<div class="graph-grid">
+
+    <div>
+
+        <h3>📈 Discovery Score History</h3>
+
+        <svg
+            class="graph"
+            id="historyGraph"
+            viewBox="0 0 520 250"
+            role="img"
+            aria-label="Historical Discovery Scores"
+        ></svg>
+
+    </div>
+
+    <div>
+
+        <h3>🔬 Assumption Sensitivity</h3>
+
+        <svg
+            class="graph"
+            id="sensitivityGraph"
+            viewBox="0 0 520 250"
+            role="img"
+            aria-label="How Assumptions Affect Discovery"
+        ></svg>
+
+    </div>
 
 </div>
 
+<br>
+
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Average Score</h3>
+        <div class="big" id="averageScore">—</div>
+    </div>
+
+    <div class="card">
+        <h3>Insights Reported</h3>
+        <div class="big" id="insightCount">0</div>
+    </div>
+
+</div>
+
+<button onclick="exportCSV()">
+    Export CSV
+</button>
+
+<button onclick="exportJSON()">
+    Export JSON
+</button>
+
+<button class="danger" onclick="clearHistory()">
+    Delete History
+</button>
+
+<p class="description">
+    Data is stored locally in your browser.
+    No personal research information is uploaded.
+</p>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section">
+
+<h2>04 / About Discovery Lab</h2>
+
+<p class="description">
+
+Discovery Lab is an independent experimental project
+exploring whether aspects of human discovery can
+be represented through mathematical relationships.
+
+</p>
+
+<h3>The Discovery Equation</h3>
+
+<div class="formula">
+D(t) = Q(t) × P(t) × K(t) / A(t)
+</div>
+
+<p class="description">
+
+<strong>Q:</strong> Questions and curiosity<br>
+
+<strong>P:</strong> Persistence<br>
+
+<strong>K:</strong> Relevant knowledge<br>
+
+<strong>A:</strong> Unquestioned assumptions<br>
+
+<strong>D:</strong> Proposed discovery potential index
+
+</p>
+
+<h3>Research Hypothesis</h3>
+
+<p class="description">
+
+The model proposes that discovery potential increases
+with curiosity, persistence and knowledge, while
+decreasing as unquestioned assumptions increase.
+
+</p>
+
+<h3>Scientific Status</h3>
+
+<p class="description">
+
+This formula is an experimental mathematical hypothesis.
+
+It has not been independently validated and is not
+an established scientific law.
+
+Its variables, relationships and predictive usefulness
+require further investigation.
+
+The research aims to examine these relationships
+through systematic observation, data collection
+and mathematical analysis.
+
+</p>
+
+<h3>Future Research</h3>
+
+<p class="description">
+
+Future work may include developing standardized
+measurements, collecting independent observations,
+comparing alternative mathematical models and
+testing whether the equation predicts measurable
+learning outcomes.
+
+</p>
+
+</section>
+
+
 <footer>
-Discovery Lab v2
+
+Discovery Lab · Galaxy Edition v4.0
+
+<br><br>
+
+Experimental Mathematical Research Platform
+
+<br>
+
+Every discovery begins with a question.
+
 </footer>
 
 </div>
 
+
 <script>
 
-let chart;
-let currentScore = 0;
+/* ===================================
+   DISCOVERY LAB JAVASCRIPT
+=================================== */
+
+const STORAGE_KEY = "discovery-lab-v4";
 
 const q = document.getElementById("q");
 const p = document.getElementById("p");
 const k = document.getElementById("k");
 const a = document.getElementById("a");
 
-function getRank(score){
+let currentScore = 0;
+let history = [];
 
-if(score < 5000)
-return "Explorer";
 
-if(score < 15000)
-return "Researcher";
+/* ===================================
+   UTILITIES
+=================================== */
 
-if(score < 40000)
-return "Inventor";
+function formatNumber(number) {
 
-if(score < 100000)
-return "Visionary";
+    return Number(number).toLocaleString(
+        undefined,
+        {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }
+    );
 
-return "Theory Builder";
 }
 
-function calculate(){
+function todayKey(date = new Date()) {
 
-document.getElementById("qValue").innerText=q.value;
-document.getElementById("pValue").innerText=p.value;
-document.getElementById("kValue").innerText=k.value;
-document.getElementById("aValue").innerText=a.value;
+    const year = date.getFullYear();
 
-currentScore=
-(q.value*p.value*k.value)/a.value;
+    const month = String(
+        date.getMonth() + 1
+    ).padStart(2, "0");
 
-const rounded=
-Math.round(currentScore);
+    const day = String(
+        date.getDate()
+    ).padStart(2, "0");
 
-document.getElementById("result").innerText=
-rounded;
+    return `${year}-${month}-${day}`;
 
-document.getElementById("scoreDisplay").innerText=
-rounded;
-
-document.getElementById("rank").innerText=
-getRank(rounded);
-
-updateBest(rounded);
 }
 
-function updateBest(score){
+function previousDay(dateString) {
 
-let personalBest=
-localStorage.getItem("personalBest") || 0;
+    const [year, month, day] =
+        dateString.split("-").map(Number);
 
-personalBest=
-Number(personalBest);
+    return todayKey(
+        new Date(year, month - 1, day - 1)
+    );
 
-if(score>personalBest){
-
-localStorage.setItem(
-"personalBest",
-score
-);
-
-personalBest=score;
 }
 
-document.getElementById("bestScore")
-.innerText=personalBest;
+function getValues() {
+
+    return {
+        q: Number(q.value),
+        p: Number(p.value),
+        k: Number(k.value),
+        a: Number(a.value)
+    };
+
 }
 
-function saveToday(){
 
-const today=
-new Date().toISOString().split("T")[0];
+/* ===================================
+   EQUATION ENGINE
+=================================== */
 
-const history=
-JSON.parse(
-localStorage.getItem("history")
-)|| {};
+function discoveryEquation(values) {
 
-history[today]=Math.round(currentScore);
+    if (values.a <= 0) {
+        return null;
+    }
 
-localStorage.setItem(
-"history",
-JSON.stringify(history)
-);
+    return (
+        values.q *
+        values.p *
+        values.k
+    ) / values.a;
 
-calculateStreak();
-renderGraph();
-
-alert("Today's Discovery Score Saved!");
 }
 
-function calculateStreak(){
+function calculate() {
 
-const history=
-JSON.parse(
-localStorage.getItem("history")
-)|| {};
+    const values = getValues();
 
-const streak=
-Object.keys(history).length;
+    document.getElementById("qValue")
+        .textContent = values.q;
 
-document.getElementById("streak")
-.innerText=streak;
+    document.getElementById("pValue")
+        .textContent = values.p;
+
+    document.getElementById("kValue")
+        .textContent = values.k;
+
+    document.getElementById("aValue")
+        .textContent = values.a;
+
+    currentScore = discoveryEquation(values);
+
+    document.getElementById("calculatorResult")
+        .textContent = formatNumber(currentScore);
+
+    document.getElementById("currentScore")
+        .textContent = formatNumber(currentScore);
+
+    document.getElementById("calculation")
+        .textContent =
+        `(${values.q} × ${values.p} × ${values.k}) / ${values.a} = ${formatNumber(currentScore)}`;
+
+    renderSensitivityGraph();
+
 }
 
-function renderGraph(){
+function resetSliders() {
 
-const history=
-JSON.parse(
-localStorage.getItem("history")
-)|| {};
+    q.value = 5;
+    p.value = 5;
+    k.value = 5;
+    a.value = 5;
 
-const labels=
-Object.keys(history);
+    calculate();
 
-const values=
-Object.values(history);
-
-if(chart){
-chart.destroy();
 }
 
-chart=new Chart(
-document.getElementById("historyChart"),
-{
-type:"line",
 
-data:{
-labels:labels,
+/* ===================================
+   LOCAL STORAGE
+=================================== */
 
-datasets:[{
-label:"Discovery Score",
-data:values,
-borderColor:"#38bdf8",
-backgroundColor:"rgba(56,189,248,.2)",
-fill:true,
-tension:.3
-}]
+function loadHistory() {
+
+    try {
+
+        const saved = JSON.parse(
+            localStorage.getItem(STORAGE_KEY) || "[]"
+        );
+
+        if (Array.isArray(saved)) {
+
+            history = saved.filter(entry =>
+
+                entry &&
+                typeof entry.date === "string" &&
+                /^\d{4}-\d{2}-\d{2}$/.test(entry.date) &&
+                Number.isFinite(entry.score)
+
+            ).slice(-1500);
+
+        }
+
+    } catch (error) {
+
+        history = [];
+
+    }
+
 }
+
+function saveHistory() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(history)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        document.getElementById("status")
+            .textContent =
+            "Unable to save data in this browser.";
+
+        return false;
+
+    }
+
 }
-);
+
+
+/* ===================================
+   DAILY TRACKING
+=================================== */
+
+function saveToday() {
+
+    const values = getValues();
+
+    const date = todayKey();
+
+    const entry = {
+
+        date: date,
+
+        ...values,
+
+        score: discoveryEquation(values),
+
+        outcome:
+            document.getElementById("outcome").value,
+
+        journal:
+            document.getElementById("journal")
+                .value.trim()
+
+    };
+
+    history = history.filter(
+        item => item.date !== date
+    );
+
+    history.push(entry);
+
+    if (saveHistory()) {
+
+        document.getElementById("status")
+            .textContent =
+            "Research entry saved successfully!";
+
+        updateDashboard();
+
+    }
+
 }
 
-const prompts=[
 
-"Which belief are you protecting right now?",
+/* ===================================
+   DASHBOARD
+=================================== */
 
-"What would prove you wrong?",
+function updateDashboard() {
 
-"What assumption are you making?",
+    history.sort(
+        (x, y) => x.date.localeCompare(y.date)
+    );
 
-"What evidence are you ignoring?",
+    document.getElementById("daysRecorded")
+        .textContent = history.length;
 
-"What would a genius question here?",
+    if (history.length === 0) {
 
-"What if the opposite were true?",
+        document.getElementById("bestScore")
+            .textContent = "—";
 
-"What are you taking for granted?",
+        document.getElementById("averageScore")
+            .textContent = "—";
 
-"What unexpected explanation exists?"
+    } else {
+
+        const scores = history.map(
+            item => item.score
+        );
+
+        const best = Math.max(...scores);
+
+        const average =
+            scores.reduce((sum, n) => sum + n, 0) /
+            scores.length;
+
+        document.getElementById("bestScore")
+            .textContent = formatNumber(best);
+
+        document.getElementById("averageScore")
+            .textContent = formatNumber(average);
+
+    }
+
+    const insights = history.filter(
+        item => item.outcome === "yes"
+    ).length;
+
+    document.getElementById("insightCount")
+        .textContent = insights;
+
+    updateStreak();
+    renderHistoryGraph();
+    renderJournal();
+
+}
+
+
+/* ===================================
+   DISCOVERY STREAK
+=================================== */
+
+function updateStreak() {
+
+    const dates = new Set(
+        history.map(item => item.date)
+    );
+
+    let date = todayKey();
+
+    let streak = 0;
+
+    if (!dates.has(date)) {
+        date = previousDay(date);
+    }
+
+    while (dates.has(date) && streak < 1500) {
+
+        streak++;
+
+        date = previousDay(date);
+
+    }
+
+    document.getElementById("streak")
+        .textContent =
+        streak + (streak === 1 ? " day" : " days");
+
+}
+
+
+/* ===================================
+   GRAPH ENGINE
+=================================== */
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function svgElement(parent, type, attributes, content) {
+
+    const element = document.createElementNS(
+        SVG_NS,
+        type
+    );
+
+    for (const key in attributes) {
+
+        element.setAttribute(
+            key,
+            attributes[key]
+        );
+
+    }
+
+    if (content !== undefined) {
+        element.textContent = content;
+    }
+
+    parent.appendChild(element);
+
+    return element;
+
+}
+
+function drawGraph(elementId, values, labels) {
+
+    const svg = document.getElementById(elementId);
+
+    svg.replaceChildren();
+
+    if (values.length === 0) {
+
+        svgElement(
+            svg,
+            "text",
+            {x: 30, y: 125},
+            "Save a daily entry to display your graph."
+        );
+
+        return;
+
+    }
+
+    const maximum = Math.max(
+        1,
+        ...values
+    );
+
+    const x = index => {
+
+        if (values.length === 1) {
+            return 260;
+        }
+
+        return (
+            55 +
+            index * 435 / (values.length - 1)
+        );
+
+    };
+
+    const y = value => {
+
+        return 205 - value / maximum * 165;
+
+    };
+
+    for (let i = 0; i <= 4; i++) {
+
+        const lineY = 205 - i * 41.25;
+
+        svgElement(
+            svg,
+            "line",
+            {
+                x1: 55,
+                y1: lineY,
+                x2: 490,
+                y2: lineY,
+                stroke: "#655f91",
+                "stroke-opacity": "0.5"
+            }
+        );
+
+        svgElement(
+            svg,
+            "text",
+            {
+                x: 5,
+                y: lineY + 4
+            },
+            formatNumber(maximum * i / 4)
+        );
+
+    }
+
+    const points = values.map(
+        (value, index) =>
+            `${x(index)},${y(value)}`
+    ).join(" ");
+
+    svgElement(
+        svg,
+        "polyline",
+        {
+            points: points,
+            fill: "none",
+            stroke: "#87f1db",
+            "stroke-width": 3,
+            "stroke-linejoin": "round"
+        }
+    );
+
+    values.forEach((value, index) => {
+
+        svgElement(
+            svg,
+            "circle",
+            {
+                cx: x(index),
+                cy: y(value),
+                r: 4,
+                fill: "#dab5ff"
+            }
+        );
+
+        if (
+            index === 0 ||
+            index === values.length - 1 ||
+            values.length <= 5
+        ) {
+
+            svgElement(
+                svg,
+                "text",
+                {
+                    x: x(index),
+                    y: 235,
+                    "text-anchor": "middle"
+                },
+                labels[index]
+            );
+
+        }
+
+    });
+
+}
+
+
+/* ===================================
+   HISTORY GRAPH
+=================================== */
+
+function renderHistoryGraph() {
+
+    const entries = history.slice(-16);
+
+    const values = entries.map(
+        entry => entry.score
+    );
+
+    const labels = entries.map(
+        entry => entry.date.slice(5)
+    );
+
+    drawGraph(
+        "historyGraph",
+        values,
+        labels
+    );
+
+}
+
+
+/* ===================================
+   SENSITIVITY GRAPH
+=================================== */
+
+function renderSensitivityGraph() {
+
+    const values = getValues();
+
+    const scores = [];
+
+    const labels = [];
+
+    for (let assumptions = 1; assumptions <= 10; assumptions++) {
+
+        scores.push(
+            values.q *
+            values.p *
+            values.k /
+            assumptions
+        );
+
+        labels.push(String(assumptions));
+
+    }
+
+    drawGraph(
+        "sensitivityGraph",
+        scores,
+        labels
+    );
+
+}
+
+
+/* ===================================
+   RESEARCH JOURNAL
+=================================== */
+
+function renderJournal() {
+
+    const container =
+        document.getElementById("recentEntries");
+
+    container.replaceChildren();
+
+    if (history.length === 0) {
+
+        container.textContent =
+            "No research entries recorded yet.";
+
+        return;
+
+    }
+
+    history.slice(-5).reverse().forEach(entry => {
+
+        const div = document.createElement("div");
+
+        div.className = "entry";
+
+        const title = document.createElement("strong");
+
+        title.textContent =
+            `${entry.date} | Score: ${formatNumber(entry.score)}`;
+
+        const outcome = document.createElement("p");
+
+        outcome.textContent =
+            `Observed insight: ${entry.outcome}`;
+
+        const notes = document.createElement("p");
+
+        notes.textContent =
+            entry.journal || "No notes recorded.";
+
+        div.append(title, outcome, notes);
+
+        container.appendChild(div);
+
+    });
+
+}
+
+
+/* ===================================
+   ASSUMPTION CHALLENGES
+=================================== */
+
+const challenges = [
+
+    "What evidence would change your mind?",
+
+    "What assumption are you making?",
+
+    "Could another explanation fit the same evidence?",
+
+    "How would you test your hypothesis?",
+
+    "What result would prove your prediction wrong?",
+
+    "Could a simpler equation explain the same pattern?",
+
+    "What information might you be missing?"
 
 ];
 
-function challengeAssumption(){
+let challengeIndex = 0;
 
-const random=
-prompts[
-Math.floor(
-Math.random()*prompts.length
-)
-];
+function challengeAssumption() {
 
-document.getElementById("challenge")
-.innerText=random;
+    document.getElementById("challengeText")
+        .textContent =
+        challenges[
+            challengeIndex % challenges.length
+        ];
+
+    challengeIndex++;
+
 }
 
-function saveJournal(){
 
-const date=
-new Date()
-.toISOString()
-.split("T")[0];
+/* ===================================
+   DATA EXPORT
+=================================== */
 
-const text=
-document.getElementById("journal")
-.value;
+function downloadFile(content, filename, type) {
 
-localStorage.setItem(
-"journal-"+date,
-text
+    const blob = new Blob(
+        [content],
+        {type: type}
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = filename;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(
+        () => URL.revokeObjectURL(url),
+        3000
+    );
+
+}
+
+function exportJSON() {
+
+    const data = {
+
+        project: "Discovery Lab",
+
+        equation: "D = (Q * P * K) / A",
+
+        status: "Experimental, unvalidated",
+
+        entries: history
+
+    };
+
+    downloadFile(
+        JSON.stringify(data, null, 2),
+        "discovery-lab-research.json",
+        "application/json"
+    );
+
+}
+
+function exportCSV() {
+
+    const columns = [
+        "date",
+        "q",
+        "p",
+        "k",
+        "a",
+        "score",
+        "outcome",
+        "journal"
+    ];
+
+    const escapeCSV = value => {
+
+        return '"' +
+            String(value ?? "")
+                .replace(/"/g, '""') +
+            '"';
+
+    };
+
+    const rows = [
+
+        columns.join(","),
+
+        ...history.map(entry =>
+
+            columns.map(
+                column => escapeCSV(entry[column])
+            ).join(",")
+
+        )
+
+    ];
+
+    downloadFile(
+        rows.join("\r\n"),
+        "discovery-lab-research.csv",
+        "text/csv;charset=utf-8"
+    );
+
+}
+
+function clearHistory() {
+
+    const confirmed = confirm(
+        "Delete all locally saved research data? Export first if you want a backup."
+    );
+
+    if (!confirmed) return;
+
+    history = [];
+
+    saveHistory();
+
+    updateDashboard();
+
+}
+
+
+/* ===================================
+   GALAXY CHATBOT
+=================================== */
+
+const chatWindow =
+    document.getElementById("chatWindow");
+
+const chatMessages =
+    document.getElementById("chatMessages");
+
+document.getElementById("robotButton")
+    .addEventListener("click", () => {
+
+        chatWindow.hidden = !chatWindow.hidden;
+
+        if (!chatWindow.hidden) {
+
+            document.getElementById("chatInput")
+                .focus();
+
+        }
+
+    });
+
+document.getElementById("closeChat")
+    .addEventListener("click", () => {
+
+        chatWindow.hidden = true;
+
+    });
+
+
+/* ===================================
+   CHAT MESSAGES
+=================================== */
+
+function addMessage(message, sender) {
+
+    const bubble = document.createElement("div");
+
+    bubble.className =
+        "message " +
+        (sender === "user"
+            ? "user-message"
+            : "galaxy-message");
+
+    bubble.textContent = message;
+
+    chatMessages.appendChild(bubble);
+
+    chatMessages.scrollTop =
+        chatMessages.scrollHeight;
+
+}
+
+
+/* ===================================
+   GALAXY EQUATION SOLVER
+=================================== */
+
+function galaxyResponse(message) {
+
+    const text = message.toLowerCase().trim();
+
+    const values = {};
+
+    const pattern =
+        /\b([qpkad])\s*(?:=|:)\s*(-?\d+(?:\.\d+)?)/gi;
+
+    for (const match of message.matchAll(pattern)) {
+
+        values[match[1].toLowerCase()] =
+            Number(match[2]);
+
+    }
+
+    const keys = Object.keys(values);
+
+    if (keys.length > 0) {
+
+        if (
+            Object.values(values).some(
+                number =>
+                    !Number.isFinite(number) ||
+                    number < 0 ||
+                    number > 1000000000
+            )
+        ) {
+
+            return "Please enter valid nonnegative numbers.";
+
+        }
+
+        const required = ["q", "p", "k", "a"];
+
+        const allPresent = required.every(
+            variable => variable in values
+        );
+
+        if (allPresent) {
+
+            if (values.a === 0) {
+
+                return "A cannot equal zero because division by zero is undefined.";
+
+            }
+
+            const result = discoveryEquation(values);
+
+            return (
+                "Let's solve it!\n\n" +
+                `D = (${values.q} × ${values.p} × ${values.k}) / ${values.a}\n\n` +
+                `D = ${formatNumber(result)}\n\n` +
+                "Remember: This is a model score, not a verified prediction."
+            );
+
+        }
+
+        if ("d" in values) {
+
+            const missing = required.filter(
+                variable => !(variable in values)
+            );
+
+            if (missing.length === 1) {
+
+                const variable = missing[0];
+
+                if (variable === "a") {
+
+                    if (values.d === 0) {
+
+                        return "Cannot uniquely solve for A when D is zero.";
+
+                    }
+
+                    const answer =
+                        values.q *
+                        values.p *
+                        values.k /
+                        values.d;
+
+                    return (
+                        "A = (Q × P × K) / D\n\n" +
+                        `A = ${formatNumber(answer)}`
+                    );
+
+                }
+
+                const otherVariables =
+                    ["q", "p", "k"].filter(
+                        item => item !== variable
+                    );
+
+                const denominator =
+                    values[otherVariables[0]] *
+                    values[otherVariables[1]];
+
+                if (denominator === 0) {
+
+                    return "Cannot uniquely solve this variable because the other factor product is zero.";
+
+                }
+
+                if (values.a === 0) {
+
+                    return "A cannot equal zero.";
+
+                }
+
+                const answer =
+                    values.d *
+                    values.a /
+                    denominator;
+
+                return (
+                    `Solving for ${variable.toUpperCase()}:\n\n` +
+                    `${variable.toUpperCase()} = ${formatNumber(answer)}`
+                );
+
+            }
+
+        }
+
+        return (
+            "Please provide Q, P, K and A.\n\n" +
+            "Example:\nQ=8 P=9 K=7 A=2\n\n" +
+            "Or provide D and three other variables to solve for a missing one."
+        );
+
+    }
+
+
+    /* EXPLANATIONS */
+
+    if (
+        text.includes("explain") ||
+        text.includes("equation") ||
+        text.includes("formula")
+    ) {
+
+        return (
+            "The Discovery Equation is:\n\n" +
+            "D = (Q × P × K) / A\n\n" +
+            "Q = Questions / curiosity\n" +
+            "P = Persistence\n" +
+            "K = Knowledge\n" +
+            "A = Unquestioned assumptions\n\n" +
+            "The hypothesis proposes that curiosity, persistence and knowledge increase discovery potential, while unquestioned assumptions reduce it.\n\n" +
+            "This relationship has not yet been scientifically validated."
+        );
+
+    }
+
+    if (
+        text.includes("limitation") ||
+        text.includes("scientific") ||
+        text.includes("prove") ||
+        text.includes("research") ||
+        text.includes("test")
+    ) {
+
+        return (
+            "Scientific limitations:\n\n" +
+            "1. The variables need measurable definitions.\n" +
+            "2. The multiplication and division have not been empirically justified.\n" +
+            "3. Self-reported scores can be biased.\n" +
+            "4. The model needs independent testing.\n\n" +
+            "A useful experiment would compare the equation's scores against real outcomes and simpler competing models."
+        );
+
+    }
+
+    if (
+        text.includes("assumption") ||
+        text.includes("denominator")
+    ) {
+
+        return (
+            "A represents unquestioned assumptions.\n\n" +
+            "Because A is in the denominator, increasing A reduces D when the other variables remain constant.\n\n" +
+            "Whether this reflects human discovery is a hypothesis that needs testing."
+        );
+
+    }
+
+    if (
+        text.includes("calculate") ||
+        text.includes("solve") ||
+        text.includes("example")
+    ) {
+
+        const current = getValues();
+
+        return (
+            "Using your current slider settings:\n\n" +
+            `Q = ${current.q}\n` +
+            `P = ${current.p}\n` +
+            `K = ${current.k}\n` +
+            `A = ${current.a}\n\n` +
+            `D = ${formatNumber(discoveryEquation(current))}\n\n` +
+            "You can enter custom values like:\n" +
+            "Q=8 P=9 K=7 A=2"
+        );
+
+    }
+
+    if (
+        text.includes("hello") ||
+        text.includes("hi") ||
+        text.includes("hey")
+    ) {
+
+        return (
+            "Hello, researcher! 🌌\n\n" +
+            "I'm Galaxy, your Discovery Lab equation assistant.\n\n" +
+            "Ask me to explain the formula, solve a mathematical example, or discuss its scientific limitations."
+        );
+
+    }
+
+    return (
+        "I'm Galaxy! 🌌\n\n" +
+        "I can:\n" +
+        "• Explain the Discovery Equation\n" +
+        "• Calculate Discovery Scores\n" +
+        "• Solve for missing variables\n" +
+        "• Discuss research limitations\n\n" +
+        "Try: Q=8 P=9 K=7 A=2"
+    );
+
+}
+
+
+/* ===================================
+   GALAXY MESSAGE HANDLING
+=================================== */
+
+function askGalaxy(message) {
+
+    addMessage(message, "user");
+
+    const response = galaxyResponse(message);
+
+    addMessage(response, "galaxy");
+
+}
+
+document.getElementById("chatForm")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const input =
+            document.getElementById("chatInput");
+
+        const message = input.value.trim();
+
+        if (!message) return;
+
+        askGalaxy(message);
+
+        input.value = "";
+
+    });
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        chatWindow.hidden = true;
+
+    }
+
+});
+
+
+/* ===================================
+   INITIALIZATION
+=================================== */
+
+[q, p, k, a].forEach(slider => {
+
+    slider.addEventListener(
+        "input",
+        calculate
+    );
+
+});
+
+loadHistory();
+
+const todayEntry = history.find(
+    entry => entry.date === todayKey()
 );
 
-alert("Journal Saved!");
+if (todayEntry) {
+
+    [q, p, k, a].forEach(slider => {
+
+        const value = todayEntry[slider.id];
+
+        if (
+            Number.isFinite(value) &&
+            value >= 1 &&
+            value <= 10
+        ) {
+
+            slider.value = value;
+
+        }
+
+    });
+
+    document.getElementById("journal")
+        .value = todayEntry.journal || "";
+
+    document.getElementById("outcome")
+        .value = todayEntry.outcome || "unassessed";
+
 }
-
-function downloadData(){
-
-const data={
-
-history:
-JSON.parse(
-localStorage.getItem("history")
-)|| {},
-
-personalBest:
-localStorage.getItem("personalBest")
-};
-
-const blob=
-new Blob(
-[
-JSON.stringify(data,null,2)
-],
-{
-type:"application/json"
-}
-);
-
-const a=
-document.createElement("a");
-
-a.href=
-URL.createObjectURL(blob);
-
-a.download=
-"discovery-lab-data.json";
-
-a.click();
-}
-
-q.addEventListener("input",calculate);
-p.addEventListener("input",calculate);
-k.addEventListener("input",calculate);
-a.addEventListener("input",calculate);
 
 calculate();
-calculateStreak();
-renderGraph();
+
+updateDashboard();
+
+addMessage(
+    "Hello, explorer! 🌌\n\n" +
+    "I'm Galaxy, your Discovery Lab assistant.\n\n" +
+    "Ask me about the equation or give me values to calculate!\n\n" +
+    "Example: Q=8 P=9 K=7 A=2",
+    "galaxy"
+);
 
 </script>
 
 </body>
 </html>
+     
+        
+    
+    

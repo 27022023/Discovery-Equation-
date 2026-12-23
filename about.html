@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Dashboard | Discovery Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<div class="logo">✦ DISCOVERY <span>LAB</span></div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="explorer.html">Explorer</a>
+<a href="thoughts.html">Thought Lab</a>
+<a href="journal.html">Journal</a>
+<a href="research.html">Research</a>
+<a href="about.html">About</a>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="page-heading">
+
+<div class="badge">EXPERIMENTAL DATA ANALYSIS</div>
+
+<h1>📈 Research Dashboard</h1>
+
+<p>
+Investigate patterns in your recorded Discovery Scores.
+</p>
+
+</section>
+
+<section class="dashboard">
+
+<div class="card">
+<h3>🏆 Best Score</h3>
+<div class="big" id="bestScore">—</div>
+</div>
+
+<div class="card">
+<h3>🔥 Streak</h3>
+<div class="big" id="streak">0 days</div>
+</div>
+
+<div class="card">
+<h3>📅 Recorded Days</h3>
+<div class="big" id="daysRecorded">0</div>
+</div>
+
+<div class="card">
+<h3>📊 Average Score</h3>
+<div class="big" id="averageScore">—</div>
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>Discovery Score History</h2>
+
+<svg
+id="historyGraph"
+class="graph"
+viewBox="0 0 520 250"
+aria-label="Discovery Score History"
+></svg>
+
+</section>
+
+<section class="section">
+
+<h2>Observed Research Outcomes</h2>
+
+<p>
+Insights reported:
+<strong id="insightCount">0</strong>
+</p>
+
+<p>
+No insight reported:
+<strong id="noInsightCount">0</strong>
+</p>
+
+<button onclick="exportCSV()">Export CSV</button>
+
+<button onclick="exportJSON()">Export JSON</button>
+
+<button class="danger" onclick="clearHistory()">
+Delete History
+</button>
+
+<p class="muted">
+Scores are outputs of an experimental model.
+They are not confirmed measurements of human discovery.
+</p>
+
+</section>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>

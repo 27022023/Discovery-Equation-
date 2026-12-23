@@ -485,3 +485,214 @@ select:focus-visible {
         padding: 45px 10px;
     }
 }
+/* ==========================================
+   DISCOVERY LAB
+   FINAL POLISH UPDATE
+========================================== */
+
+
+/* ==========================================
+   💜 RESEARCH AUTHOR CARD
+========================================== */
+
+.research-author {
+
+    margin: 35px auto;
+
+    padding: 30px;
+
+    max-width: 650px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(65, 35, 95, 0.75),
+        rgba(27, 37, 82, 0.85)
+    );
+
+    border: 1px solid #a782d0;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.2);
+
+}
+
+
+/* AUTHOR LABEL */
+
+.author-label {
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    color: #8df3dc;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+}
+
+
+/* AUTHOR NAME */
+
+.research-author h2 {
+
+    color: #e0c7ff;
+
+    margin: 15px 0;
+
+    font-size: 25px;
+
+    line-height: 1.4;
+
+}
+
+
+/* AUTHOR DESCRIPTION */
+
+.research-author p {
+
+    color: #c7c0dc;
+
+    margin: 10px 0;
+
+}
+
+
+/* ==========================================
+   🤖 GALAXY ROBOT CENTERING
+========================================== */
+
+.robot-button {
+
+    /* Position */
+
+    position: fixed;
+
+    top: 18px;
+    right: 18px;
+
+    z-index: 1000;
+
+
+    /* PERFECT CENTERING */
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+
+    /* Dimensions */
+
+    width: 55px;
+    height: 55px;
+
+    padding: 0;
+
+    line-height: 1;
+
+
+    /* Appearance */
+
+    background: linear-gradient(
+        135deg,
+        #8451c9,
+        #3448a4
+    );
+
+    color: white;
+
+    font-size: 27px;
+
+    border: 1px solid #c9b0ff;
+
+    border-radius: 16px;
+
+
+    /* Effects */
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+
+/* GALAXY HOVER EFFECT */
+
+.robot-button:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 10px 35px rgba(160, 110, 255, 0.35);
+
+}
+
+
+/* GALAXY CLICK EFFECT */
+
+.robot-button:active {
+
+    transform: scale(0.95);
+
+}
+
+
+/* ==========================================
+   📱 MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 500px) {
+
+    .research-author {
+
+        padding: 20px;
+
+        margin: 25px auto;
+
+    }
+
+    .research-author h2 {
+
+        font-size: 21px;
+
+    }
+
+    .robot-button {
+
+        top: 14px;
+
+        right: 14px;
+
+        width: 52px;
+
+        height: 52px;
+
+        font-size: 25px;
+
+    }
+
+    .chat-window {
+
+        top: 76px;
+
+        right: 14px;
+
+    }
+
+}

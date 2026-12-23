@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equation Explorer | Discovery Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<div class="logo">✦ DISCOVERY <span>LAB</span></div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="explorer.html">Explorer</a>
+<a href="thoughts.html">Thought Lab</a>
+<a href="journal.html">Journal</a>
+<a href="research.html">Research</a>
+<a href="about.html">About</a>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="page-heading">
+<div class="badge">MATHEMATICAL EXPLORATION</div>
+
+<h1>Equation Explorer</h1>
+
+<p>
+Explore how questions, persistence, knowledge and
+assumptions influence the proposed Discovery Potential Index.
+</p>
+
+<div class="formula">
+D = (Q × P × K) / A
+</div>
+</section>
+
+<section class="two-columns">
+
+<div class="section">
+
+<h2>🔬 Model Variables</h2>
+
+<p class="muted">
+Adjust the experimental 1–10 ratings.
+</p>
+
+<div class="slider-group">
+<label>
+Questions (Q):
+<span id="qValue">5</span>
+</label>
+
+<input type="range" id="q" min="1" max="10" value="5">
+</div>
+
+<div class="slider-group">
+<label>
+Persistence (P):
+<span id="pValue">5</span>
+</label>
+
+<input type="range" id="p" min="1" max="10" value="5">
+</div>
+
+<div class="slider-group">
+<label>
+Knowledge (K):
+<span id="kValue">5</span>
+</label>
+
+<input type="range" id="k" min="1" max="10" value="5">
+</div>
+
+<div class="slider-group">
+<label>
+Unquestioned Assumptions (A):
+<span id="aValue">5</span>
+</label>
+
+<input type="range" id="a" min="1" max="10" value="5">
+</div>
+
+<div class="result">
+
+<p>DISCOVERY POTENTIAL INDEX</p>
+
+<strong id="score">25.00</strong>
+
+<p id="calculation"></p>
+
+</div>
+
+<button onclick="saveToday()">Save Today's Score</button>
+
+<button class="secondary" onclick="resetSliders()">
+Reset
+</button>
+
+<p id="saveStatus" role="status"></p>
+
+</div>
+
+<div class="section">
+
+<h2>📓 Record Your Observations</h2>
+
+<label for="outcome">
+Did you observe a meaningful insight?
+</label>
+
+<select id="outcome">
+<option value="unassessed">Not assessed</option>
+<option value="yes">Yes</option>
+<option value="no">No</option>
+</select>
+
+<label for="journal">Research Notes</label>
+
+<textarea
+id="journal"
+placeholder="What did you investigate? What evidence did you observe?"
+></textarea>
+
+<h2>📉 Assumption Sensitivity</h2>
+
+<p class="muted">
+This graph shows how changing A affects the model
+when the other variables remain constant.
+</p>
+
+<svg
+id="sensitivityGraph"
+class="graph"
+viewBox="0 0 520 250"
+aria-label="Assumption sensitivity graph"
+></svg>
+
+</div>
+
+</section>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>

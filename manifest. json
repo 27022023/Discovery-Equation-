@@ -1,0 +1,20 @@
+{
+  "name": "Discovery Equation",
+  "short_name": "Discovery Equation",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#1a103d",
+  "theme_color": "#1a103d",
+  "icons": [
+    {
+      "src": "icon_1798055549312.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon_1798055549312.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}

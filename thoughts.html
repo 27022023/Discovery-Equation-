@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thought Lab | Discovery Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<div class="logo">✦ DISCOVERY <span>LAB</span></div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="explorer.html">Explorer</a>
+<a href="thoughts.html">Thought Lab</a>
+<a href="journal.html">Journal</a>
+<a href="research.html">Research</a>
+<a href="about.html">About</a>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="page-heading">
+
+<div class="badge">CRITICAL THINKING STUDIO</div>
+
+<h1>🧠 Thought Lab</h1>
+
+<p>
+Every scientific discovery begins with a question.
+
+Challenge what you believe, investigate alternative
+explanations and design experiments.
+</p>
+
+</section>
+
+<section class="two-columns">
+
+<div class="section">
+
+<h2>What Are You Thinking?</h2>
+
+<p class="muted">
+Write a belief, prediction, theory or hypothesis.
+</p>
+
+<textarea
+id="thoughtInput"
+placeholder="Example: I think asking more questions helps students learn faster."
+></textarea>
+
+<button onclick="analyzeThought()">
+Analyze My Thought
+</button>
+
+<button class="secondary" onclick="thoughtExample()">
+Try Example
+</button>
+
+</div>
+
+<div class="section">
+
+<h2>🔬 Scientific Analysis</h2>
+
+<div id="thoughtResult" role="status">
+
+<p class="muted">
+Your analysis will appear here.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>How Scientists Challenge Ideas</h2>
+
+<div class="features">
+
+<div class="feature">
+<h3>01. Define</h3>
+<p>What exactly are you claiming?</p>
+</div>
+
+<div class="feature">
+<h3>02. Question</h3>
+<p>What assumptions might be incorrect?</p>
+</div>
+
+<div class="feature">
+<h3>03. Test</h3>
+<p>How could you investigate the hypothesis?</p>
+</div>
+
+<div class="feature">
+<h3>04. Evaluate</h3>
+<p>What evidence would change your conclusion?</p>
+</div>
+
+</div>
+
+<p class="muted">
+This tool provides structured reasoning prompts.
+It does not determine whether a claim is scientifically true.
+</p>
+
+</section>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
